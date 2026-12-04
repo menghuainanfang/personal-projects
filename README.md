@@ -7,7 +7,7 @@
 | 分类 | 内容 | 详细介绍 |
 | --- | --- | --- |
 | 学科与学习项目 | 课程实践、教材案例、数学学习工具、方法复现与研究准备 | [academic/](academic/) |
-| 兴趣与休闲项目 | 个人阅读、生活记录、趣味数据分析和日常工具 | [leisure/](leisure/) |
+| 兴趣与休闲项目 | 个人阅读、生活记录、趣味数据分析、日常工具和数字实验 | [leisure/](leisure/) |
 
 各分类的 README 汇总项目内容、当前状态和使用入口；具体项目的 README 提供运行方法、成果、验证与限制。
 
@@ -22,6 +22,7 @@ personal-projects/
 │   └── mlp-mesh-prediction/
 ├── leisure/         兴趣与休闲项目
 │   ├── README.md
+│   ├── digital-lab/
 │   ├── qzone-lab/
 │   └── readingos/
 ├── docs/            共用文档模板

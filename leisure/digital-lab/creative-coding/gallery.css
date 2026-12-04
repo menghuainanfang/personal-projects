@@ -1,0 +1,13 @@
+:root{color-scheme:dark;--paper:#14191b;--card:#1d2528;--text:#f0efe4;--muted:#b2bdb8;--accent:#edcc88;font-family:'Segoe UI','Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--paper)}
+main,.sketch{width:min(92%,1160px);margin:0 auto;padding:clamp(2rem,6vw,5.5rem) 0}
+a{color:var(--accent);text-underline-offset:.25em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+h1{font-size:clamp(2.8rem,8vw,5.4rem);font-weight:350;line-height:1.1;margin:.22em 0;letter-spacing:.04em}
+p{color:var(--muted);line-height:1.65}.gallery-heading{margin-bottom:2.75rem}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.work{min-width:0;display:flex;flex-direction:column;background:var(--card);color:var(--text);border:1px solid #364448;border-radius:10px;overflow:hidden;text-decoration:none}
+.work:hover{border-color:var(--accent)}.work img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#101416}.work.noise img{object-fit:contain}
+.detail{padding:1rem;display:grid;gap:.42rem;line-height:1.45;color:var(--muted);font-size:.9rem}.detail strong{font-size:1.32rem;color:var(--text);font-weight:550}.kind{color:var(--accent);font-size:.75rem;letter-spacing:.08em}
+.sketch header{margin-bottom:1.5rem}.sketch h1{font-size:clamp(2.2rem,6vw,3.6rem)}.sketch canvas{display:block;max-width:100%;height:auto!important;border-radius:4px}.sketch button,.sketch input{max-width:100%;margin:.4rem .4rem .4rem 0}
+@media(max-width:800px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.works{grid-template-columns:1fr}}

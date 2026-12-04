@@ -1,0 +1,9 @@
+*.log
+*.usd
+mmg/example/*.mesh
+mmg/example/**/*.sol
+warp/.warp-cache/
+creative-coding/p5.min.js
+windows-experience/portable/
+digital-garden/quartz/
+digital-garden/site/
