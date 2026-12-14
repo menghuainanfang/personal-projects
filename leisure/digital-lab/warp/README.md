@@ -1,5 +1,9 @@
 # NVIDIA Warp GPU 仿真
 
+## [Digital Universe · 潮池](universe/)
+
+在三维水槽中模拟溃坝、浅池和水团坠落。拖动搅水，调整重力与黏性，录制 MP4。
+
 ## 双星潮汐
 
 [观看 12 秒动画](tides-preview.mp4) · [模拟源码](tides.py)
