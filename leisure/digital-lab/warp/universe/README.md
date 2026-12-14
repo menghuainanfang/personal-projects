@@ -1,5 +1,7 @@
 # Digital Universe · 潮池 V0.1
 
+同系列　[万象 V0.2 · 四材料落体](matter/) · [下一次创作](../../README.md#next)
+
 ![溃坝水流撞击右壁](pool.png)
 
 在 Windows 上用支持 CUDA 的 NVIDIA 显卡运行。沿用[上级目录](../README.md)的 Warp 1.20.0 虚拟环境，在本目录执行以下命令。

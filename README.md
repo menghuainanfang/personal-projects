@@ -1,5 +1,7 @@
 # 个人项目集
 
+**Digital Universe · [万象](leisure/digital-lab/warp/universe/matter/)**　水、果冻、沙和积雪同时落下。[看动画](leisure/digital-lab/warp/universe/matter/matter.gif) · [下一次创作与新窗口提示词](leisure/digital-lab/README.md#next)
+
 这是我的个人项目与学习实践仓库，分为学科与学习、兴趣与休闲两类。从数学、数据科学和实际问题建模，到个人阅读、日常数据与小工具探索，分别整理各自的目标、实现和成果。
 
 ## 分类入口
