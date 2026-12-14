@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>叠岭 · Digital Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111917;color:#f1ecdb;font:15px "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(92%,1480px);margin:auto}
+header,footer,label,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:22px 0;color:#abb7ab;font:12px Consolas,monospace;letter-spacing:.12em}
+a{color:inherit;text-decoration:none}
+section{display:grid;grid-template-columns:1fr 248px;gap:4vw;align-items:center;border-block:1px solid #36423d;padding:3vw 0}
+canvas{width:100%;display:block;cursor:crosshair;touch-action:none}
+h1{font:normal 44px SimSun,serif;letter-spacing:.2em;margin:0}
+small,output{color:#e9b77e;font:13px Consolas,monospace;letter-spacing:.1em}
+p{color:#adb9b1;font-size:14px;line-height:1.8;margin:10px 0 22px}
+button,input{font:inherit;color:inherit;min-width:0;cursor:pointer;accent-color:#efba83}
+button,input[type=number]{padding:10px;background:transparent;border:1px solid #50605a;border-radius:5px;flex:1}
+input[type=number]{cursor:text;width:50%;font:16px Consolas}
+button:hover,button[aria-pressed=true]{border-color:#edbb85;color:#edbb85}
+i{display:block;height:16px;background:var(--c);margin-bottom:6px;border-radius:2px}
+label{margin-top:19px}
+input[type=range]{width:100%;margin:10px 0 0}
+#save{background:#edbb85;color:#141d19;border:0;width:100%;margin-top:24px;padding:13px;font-weight:600}
+#save:hover{background:#ffce98}
+#reset{flex:none;border:0;padding:4px;color:#adb9b1;font-size:14px}
+@media(max-width:960px){section{grid-template-columns:1fr}aside{max-width:560px;width:100%;margin:auto}h1{font-size:32px}header,footer{font-size:10px}}
+@media(max-width:960px) and (orientation:portrait){canvas{position:sticky;top:0;z-index:1}}
+</style>
+<main>
+<header><a href="../index.html">← 创意编程</a><span>DIGITAL LAB / 06</span></header>
+<section>
+<canvas width="1920" height="1200" aria-label="层叠山岭与飞鸟，拖动画面或使用方向键移动日月" tabindex="0"></canvas>
+<aside>
+<div class="row"><h1>叠岭</h1><small>RIDGELINES</small></div>
+<p>拖动画面，给日月选个位置。<br>换一颗种子，看看山的另一面。</p>
+<div class="row" id="colors">
+<button style="--c:linear-gradient(110deg,#f2cf93,#ce694a 46%,#264c4a 48%,#102832)"><i></i>暮照</button>
+<button style="--c:linear-gradient(110deg,#eeecc7,#658ba9 46%,#203953 48%,#101229)"><i></i>月白</button>
+<button style="--c:linear-gradient(110deg,#ede4cd,#bbbcaa 46%,#636e62 48%,#263435)"><i></i>松烟</button>
+</div>
+<label for="height">山势<output></output></label>
+<input type="range" id="height" min="20" max="100" value="68">
+<label for="lines">刻线密度<output></output></label>
+<input type="range" id="lines" min="0" max="100" value="60" style="margin-bottom:14px">
+<div class="row"><label for="seed" style="margin:0">种子</label><button id="reset">↺ 复原</button></div>
+<div class="row"><input type="number" id="seed" min="0" max="999999" value="4126"><button id="next">换一幅</button></div>
+<button id="save">导出 PNG ↓</button>
+</aside>
+</section>
+<footer><span>山水版画 &nbsp; / &nbsp; CANVAS 2D</span><span>3840 × 2400 PX</span></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const canvas = document.querySelector('canvas')
+const inputs = [$('seed'), $('height'), $('lines')]
+const colors = [...$('colors').children]
+const palettes = [
+  ['#98444a','#fa9461','#ffdd99','#ffe39b','#b56750','#092630','#ffdf98'],
+  ['#09102f','#214779','#96beca','#ffefc3','#507ca1','#080f26','#9ae1eb'],
+  ['#bdbda9','#ece5d3','#fff6dc','#cf4931','#9ea292','#142426','#e1dfbc']
+]
+let tone = 0, sx = 68, sy = 27
+
+function paint(target, draft=false){
+  const ctx = target.getContext('2d',{willReadFrequently:true})
+  const [seed, relief, density] = inputs.map(el => Number(el.value))
+  let state = seed
+  function random(){
+    state = (Math.imul(state,1664525)+1013904223) >>> 0
+    return state / 4294967296
+  }
+  const [sky,mid,haze,sun,far,near,ink] = palettes[tone]
+  ctx.reset()
+  ctx.setTransform(target.width/1200,0,0,target.width/1200,0,0)
+  const air = ctx.createLinearGradient(0,0,0,420)
+  air.addColorStop(0,sky)
+  air.addColorStop(.6,mid)
+  air.addColorStop(1,haze)
+  ctx.fillStyle = air
+  ctx.fillRect(0,0,1200,750)
+  ctx.fillStyle = sun
+  ctx.beginPath()
+  ctx.arc(sx*12,sy*7.5,92,0,Math.PI*2)
+  ctx.fill()
+  for(let i=0;i<1700;i++){
+    ctx.globalAlpha = .08 + random()*.4
+    ctx.fillRect(random()*1200,random()**2*380,random()*1.8,1.2)
+  }
+  for(let i=0;i<26;i++){
+    const x=random()*1200,y=125+random()*230
+    for(let j=0;j<14;j++){
+      ctx.globalAlpha=random()*.21
+      ctx.fillRect(x+random()*115,y+random()*8,random()*140,.9)
+    }
+  }
+  ctx.globalAlpha=1
+  ctx.fillStyle=near
+  for(let i=0;i<11;i++){
+    const x=245+i*23+random()*18,y=140+Math.abs(i-6)*10+random()*39
+    ctx.save()
+    ctx.translate(x,y)
+    ctx.rotate(random()-.5)
+    const size=.45+random()*.78
+    ctx.scale(size,size)
+    ctx.fill(new Path2D('M-12 -5 Q-4 -5 0 0 Q4 -6 12 -6 Q4 -4 0 3 Q-4 -3 -12 -5'))
+    ctx.restore()
+  }
+  // Each ridge blends successively finer, smoothly interpolated height samples.
+  const table = Array.from({length:4096},random)
+  function noise(t){
+    const i=Math.floor(t), f=t-i
+    return table[i&4095]+(table[(i+1)&4095]-table[i&4095])*f*f*(3-2*f)
+  }
+  for(let k=0;k<8;k++){
+    const phase=110*k+random()*80
+    const profile=[]
+    for(let x=0;x<=1200;x+=2){
+      let h=0
+      for(let j=0;j<8;j++)
+        h+=(noise(phase+j*357+x*2**j/281)-.5)*.54**j
+      const slope=(k%2?1:-1)*(x-600)*(.08+.02*k)
+      profile.push(314+57*k+slope+relief*2.25*h)
+    }
+    const body=new Path2D()
+    profile.forEach((y,i)=>body.lineTo(i*2,y))
+    body.lineTo(1200,1000)
+    body.lineTo(0,1000)
+    body.closePath()
+    ctx.fillStyle=far
+    ctx.fill(body)
+    ctx.globalAlpha=1-(1-k/8)**2
+    ctx.fillStyle=near
+    ctx.fill(body)
+    ctx.globalAlpha=1
+    ctx.save()
+    ctx.clip(body)
+    ctx.strokeStyle=ink
+    ctx.lineWidth=1.25
+    ctx.stroke(body)
+    if(density>0){
+      ctx.lineWidth=.8
+      for(let d=3;d<310;d+=260/density){
+        ctx.globalAlpha=(.16+.45*noise(phase+d*.07))*Math.exp(-d/150)
+        ctx.beginPath()
+        profile.forEach((y,i)=>{
+          const bend=noise(i/90+phase+d*.002)
+          ctx.lineTo(i*2+(bend-.5)*d*.75,y+d*(.55+bend))
+        })
+        ctx.stroke()
+      }
+    }
+    ctx.restore()
+  }
+  if(draft) return
+  const pixels=ctx.getImageData(0,0,target.width,target.height)
+  const data=pixels.data
+  for(let i=0;i<data.length;i+=4){
+    const grain=(random()-.5)*24
+    data[i]+=grain
+    data[i+1]+=grain
+    data[i+2]+=grain
+  }
+  ctx.putImageData(pixels,0,0)
+}
+let frame, timer
+function refresh(){
+  cancelAnimationFrame(frame)
+  clearTimeout(timer)
+  colors.forEach((btn,i)=>btn.setAttribute('aria-pressed',tone===i))
+  document.querySelectorAll('output').forEach((o,i)=>o.value=inputs[i+1].value)
+  frame=requestAnimationFrame(()=>paint(canvas,true))
+  timer=setTimeout(()=>paint(canvas),140)
+}
+inputs.forEach(el=>el.oninput=refresh)
+$('seed').onchange=()=>{
+  $('seed').value=Math.max(0,Math.min(999999,Math.round(Number($('seed').value))))
+  refresh()
+}
+colors.forEach((btn,i)=>btn.onclick=()=>{tone=i;refresh()})
+$('next').onclick=()=>{
+  $('seed').value=Math.floor(Math.random()*1000000)
+  refresh()
+}
+$('reset').onclick=()=>{
+  inputs.forEach(el=>el.value=el.defaultValue)
+  tone=0
+  sx=68
+  sy=27
+  refresh()
+}
+function move(x,y){
+  sx=Math.max(8,Math.min(92,Math.round(x)))
+  sy=Math.max(13,Math.min(45,Math.round(y)))
+  refresh()
+}
+function drag(e){
+  const r=canvas.getBoundingClientRect()
+  move((e.clientX-r.left)*100/r.width,(e.clientY-r.top)*100/r.height)
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag(e)}
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)) drag(e)}
+canvas.onkeydown=e=>{
+  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+  if(delta){e.preventDefault();move(sx+delta[0],sy+delta[1])}
+}
+$('save').onclick=()=>{
+  $('seed').onchange()
+  const print=document.createElement('canvas')
+  print.width=3840
+  print.height=2400
+  paint(print)
+  const link=document.createElement('a')
+  link.download=['ridge',...inputs.map(el=>el.value),tone,sx,sy].join('-')+'.png'
+  print.toBlob(blob=>{
+    link.href=URL.createObjectURL(blob)
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+  })
+}
+refresh()
+</script>
+</html>

@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 数值与图形 | MMG 网格重构 | [三组网格对比和复现方法](mmg/) |
 | 数值与图形 | NVIDIA Warp GPU 仿真 | [粒子截图、设备检查和仿真命令](warp/) |
-| 创意编程 | p5.js 生成艺术 | [五件作品和本地浏览入口](creative-coding/) |
+| 创意编程 | p5.js 生成艺术 | [叠岭与五个交互示例](creative-coding/) |
 | 桌面工具 | Windows Experience | [Flow Launcher 和桌面体验候选](windows-experience/) |
 | 知识工具 | Digital Garden | [Quartz 测试库和预览方法](digital-garden/) |
 
